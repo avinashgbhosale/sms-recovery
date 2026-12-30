@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMS Recovery</string>
+    <string name="intro">Deep scan reads the phone\'s raw SMS database files and recovers deleted messages that have not been overwritten yet. It needs root access.</string>
+    <string name="scan_root">Deep scan</string>
+    <string name="scan_files">Scan files…</string>
+    <string name="search_hint">Search sender or text</string>
+    <string name="export">Export CSV</string>
+    <string name="about">About</string>
+    <string name="about_text">Nothing leaves this phone: the app has no internet permission.\n\nDeep scan copies the telephony SMS databases with root and looks in two places:\n\n• Receive log – Android keeps a copy of each received SMS for a while after it is delivered, even if the message is later deleted.\n\n• Free space – rows left behind in unused parts of the database, its write-ahead log and its journal.\n\nNo root? Copy mmssms.db (and any mmssms.db-wal / -journal) off the phone by other means and open them with “Scan files…”.</string>
+    <string name="status_requesting_root">Requesting root access…</string>
+    <string name="status_no_root">Root access was not granted. Deep scan needs a rooted phone; without root, use “Scan files…” on a copy of mmssms.db.</string>
+    <string name="status_no_db">Root works, but no SMS database was found on this phone.</string>
+    <string name="status_scanning">Scanning %1$s…</string>
+    <string name="status_done_none">Scan finished (%1$s scanned). No deleted messages were found.</string>
+    <plurals name="status_done">
+        <item quantity="one">Recovered %1$d deleted message (%2$s scanned).</item>
+        <item quantity="other">Recovered %1$d deleted messages (%2$s scanned).</item>
+    </plurals>
+    <string name="status_failed">Scan failed: %1$s</string>
+    <string name="source_log">Receive log</string>
+    <string name="source_free">Free space</string>
+    <string name="box_received">Received</string>
+    <string name="box_sent">Sent</string>
+    <string name="unknown_sender">Unknown sender</string>
+    <string name="copy">Copy</string>
+    <string name="close">Close</string>
+    <string name="copied">Copied</string>
+    <string name="exported">Exported %1$d messages</string>
+    <string name="nothing_to_export">Nothing to export yet</string>
+</resources>
