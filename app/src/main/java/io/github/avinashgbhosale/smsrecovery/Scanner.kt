@@ -12,7 +12,8 @@ import io.github.avinashgbhosale.smsrecovery.core.Recovery
 import io.github.avinashgbhosale.smsrecovery.core.Schemas
 import java.io.File
 
-class ScanResult(val messages: List<RecoveredMessage>, val bytesScanned: Long)
+/** [liveSmsSeen] is false when no file held current messages, so live ones could not be filtered out. */
+class ScanResult(val messages: List<RecoveredMessage>, val bytesScanned: Long, val liveSmsSeen: Boolean)
 
 class NoRootException : Exception()
 class NoDatabaseException : Exception()
@@ -36,7 +37,8 @@ class Scanner(private val context: Context, private val onProgress: (String) -> 
         }
         if (sets.isEmpty()) throw NoDatabaseException()
         return try {
-            scan(sets)
+            // With both copies read, an empty message table just means an empty inbox.
+            scan(sets).let { ScanResult(it.messages, it.bytesScanned, it.liveSmsSeen || sets.size == DATABASE_DIRS.size) }
         } finally {
             reset()
         }
@@ -79,8 +81,9 @@ class Scanner(private val context: Context, private val onProgress: (String) -> 
                 bytes += f.length()
             }
         }
-        for (main in mains) query(main, recovery)
-        return ScanResult(recovery.result(), bytes)
+        var live = 0
+        for (main in mains) live += query(main, recovery)
+        return ScanResult(recovery.result(), bytes, live > 0)
     }
 
     private fun open(file: File): SQLiteDatabase? = try {
@@ -109,14 +112,17 @@ class Scanner(private val context: Context, private val onProgress: (String) -> 
         }
     }
 
-    private fun query(file: File, recovery: Recovery) {
-        val db = open(file) ?: return
+    /** Returns the number of current messages found in [file]. */
+    private fun query(file: File, recovery: Recovery): Int {
+        val db = open(file) ?: return 0
+        var live = 0
         db.use {
             try {
                 db.rawQuery("SELECT address, body FROM sms", null).use { c ->
                     val rows = ArrayList<LiveSms>()
                     while (c.moveToNext()) rows.add(LiveSms(c.getString(0), c.getString(1)))
                     recovery.addLiveSms(rows)
+                    live = rows.size
                 }
             } catch (e: SQLiteException) {
                 // Table missing or unreadable in this file; carving already covered it.
@@ -142,6 +148,7 @@ class Scanner(private val context: Context, private val onProgress: (String) -> 
                 // Older Android versions have no message_body column in the receive log.
             }
         }
+        return live
     }
 
     companion object {

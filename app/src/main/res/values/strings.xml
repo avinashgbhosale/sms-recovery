@@ -7,9 +7,9 @@
     <string name="search_hint">Search sender or text</string>
     <string name="export">Export CSV</string>
     <string name="about">About</string>
-    <string name="about_text">Nothing leaves this phone: the app has no internet permission.\n\nDeep scan copies the telephony SMS databases with root and looks in two places:\n\n• Receive log – Android keeps a copy of each received SMS for a while after it is delivered, even if the message is later deleted.\n\n• Free space – rows left behind in unused parts of the database, its write-ahead log and its journal.\n\nNo root? Copy mmssms.db (and any mmssms.db-wal / -journal) off the phone by other means and open them with “Scan files…”.</string>
+    <string name="about_text">Nothing leaves this phone: the app has no internet permission.\n\nDeep scan copies the telephony SMS databases with root and looks in two places:\n\n• Receive log – Android keeps a copy of each received SMS for a while after it is delivered, even if the message is later deleted.\n\n• Free space – rows left behind in unused parts of the database, its write-ahead log and its journal.\n\nNo root? Copy the SMS databases off the phone by other means and open them together with “Scan files…”. Newer Android versions keep two files named mmssms.db: one under /data/user_de/0/com.android.providers.telephony/databases (receive log) and one under /data/data/com.android.providers.telephony/databases (current messages). Select both, plus any -wal / -journal files, so that messages still in the inbox are left out.</string>
     <string name="status_requesting_root">Requesting root access…</string>
-    <string name="status_no_root">Root access was not granted. Deep scan needs a rooted phone; without root, use “Scan files…” on a copy of mmssms.db.</string>
+    <string name="status_no_root">Root access was not granted. Deep scan needs a rooted phone; without root, use “Scan files…” on copies of the SMS database files (see About).</string>
     <string name="status_no_db">Root works, but no SMS database was found on this phone.</string>
     <string name="status_scanning">Scanning %1$s…</string>
     <string name="status_done_none">Scan finished (%1$s scanned). No deleted messages were found.</string>
@@ -17,6 +17,7 @@
         <item quantity="one">Recovered %1$d deleted message (%2$s scanned).</item>
         <item quantity="other">Recovered %1$d deleted messages (%2$s scanned).</item>
     </plurals>
+    <string name="status_no_live">\n\nNone of the scanned files contained current messages, so this list may include messages that are still in the inbox. Also select the mmssms.db that holds the current messages (see About).</string>
     <string name="status_failed">Scan failed: %1$s</string>
     <string name="source_log">Receive log</string>
     <string name="source_free">Free space</string>

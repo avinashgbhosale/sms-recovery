@@ -111,7 +111,8 @@ class MainActivity : Activity() {
         status.text = if (all.isEmpty()) {
             getString(R.string.status_done_none, size)
         } else {
-            resources.getQuantityString(R.plurals.status_done, all.size, all.size, size)
+            resources.getQuantityString(R.plurals.status_done, all.size, all.size, size) +
+                if (result.liveSmsSeen) "" else getString(R.string.status_no_live)
         }
         search.visibility = if (all.isEmpty()) View.GONE else View.VISIBLE
         applyFilter()

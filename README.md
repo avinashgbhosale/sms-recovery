@@ -27,8 +27,11 @@ internet access; nothing leaves the phone.
 
 ### Without root
 
-"Scan files…" runs the same scan on database files you pick, for example an `mmssms.db` pulled
-from a custom-recovery backup.
+"Scan files…" runs the same scan on database files you pick, for example `mmssms.db` files pulled
+from a custom-recovery backup. Newer Android versions keep two of them: the receive log under
+`/data/user_de/0/com.android.providers.telephony/databases` and the current messages under
+`/data/data/com.android.providers.telephony/databases`. Select both together; without the second
+one the app cannot tell which messages are still in the inbox and says so in the result.
 
 ## Build
 
